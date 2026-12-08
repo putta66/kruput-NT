@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>เตรียมสอบ NT ภาษาไทย ป.3 แสนสนุก 🎈</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Prompt & Mali -->
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            pink: '#FFD1DC',
+                            blue: '#BCE6FF',
+                            green: '#C6F6D5',
+                            yellow: '#FEFCBF',
+                            purple: '#E9D8FD',
+                            orange: '#FEEBC8',
+                            indigo: '#6366F1'
+                        }
+                    },
+                    fontFamily: {
+                        prompt: ['Prompt', 'sans-serif'],
+                        mali: ['Mali', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F0F4F8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-kids {
+            font-family: 'Mali', cursive;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .btn-bounce:active {
+            transform: scale(0.95);
+        }
+        .cute-card {
+            box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.15);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white;
+                color: black;
+                font-size: 13pt;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+            .worksheet-card {
+                border: 1.5px solid #444 !important;
+                box-shadow: none !important;
+                margin-bottom: 15px;
+                padding: 12px;
+                break-inside: avoid;
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-pink-300 selection:text-pink-900">
+
+    <!-- TOP HEADER / APP BAR -->
+    <header class="no-print bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-indigo-600 w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shadow-md transform -rotate-3 hover:rotate-0 transition">
+                    🐱
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight font-kids flex items-center gap-1.5">
+                        เตรียมสอบ NT ภาษาไทย ป.3 <span class="text-xs bg-yellow-300 text-yellow-900 font-bold px-2 py-0.5 rounded-full shadow-sm font-prompt">แสนสนุก 🎉</span>
+                    </h1>
+                    <p class="text-xs text-indigo-100 font-light">คลังข้อสอบ 100 ข้อ • เฉลยแบบกระจายตัวเลือก • ใบงานสั่งพิมพ์</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button onclick="window.print()" class="bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium flex items-center gap-1.5 transition shadow btn-bounce border border-white/30">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">พิมพ์ใบงาน</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-4xl mx-auto w-full px-4 py-4 flex-grow mb-16 sm:mb-6">
+
+        <!-- TAB NAVIGATION (Mobile App View) -->
+        <div class="no-print bg-white p-2 rounded-3xl shadow-sm mb-5 flex justify-between border-2 border-indigo-100 overflow-x-auto no-scrollbar gap-1.5">
+            <button id="tab-exam" onclick="switchTab('exam')" class="flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 bg-indigo-500 text-white shadow-md btn-bounce">
+                <span>📝</span>
+                <span>ฝึกสอบ</span>
+            </button>
+            <button id="tab-bank" onclick="switchTab('bank')" class="flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 text-slate-600 hover:bg-indigo-50 btn-bounce">
+                <span>📚</span>
+                <span>คลัง 100 ข้อ</span>
+            </button>
+            <button id="tab-lessons" onclick="switchTab('lessons')" class="flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 text-slate-600 hover:bg-indigo-50 btn-bounce">
+                <span>💡</span>
+                <span>สื่อบทเรียน</span>
+            </button>
+            <button id="tab-game" onclick="switchTab('game')" class="flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 text-slate-600 hover:bg-indigo-50 btn-bounce">
+                <span>🎮</span>
+                <span>เกมทายคำ</span>
+            </button>
+            <button id="tab-print" onclick="switchTab('print')" class="flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 text-slate-600 hover:bg-indigo-50 btn-bounce">
+                <span>🁢</span>
+                <span>ใบงานพิมพ์</span>
+            </button>
+        </div>
+
+        <!-- SECTION 1: INTERACTIVE EXAM SYSTEM -->
+        <section id="sec-exam" class="tab-content block">
+            <!-- Quiz Control Bar -->
+            <div class="no-print bg-white p-3.5 rounded-3xl shadow-sm border-2 border-indigo-100 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-indigo-900 flex items-center gap-1">
+                        <i class="fa-solid fa-list-check text-indigo-500"></i> เลือกชุดข้อสอบ:
+                    </span>
+                    <select id="exam-set-select" onchange="changeExamSet(this.value)" class="bg-indigo-50 border-2 border-indigo-200 text-indigo-900 text-xs sm:text-sm rounded-2xl p-2 font-bold focus:ring-2 focus:ring-indigo-400 outline-none">
+                        <option value="set1">ชุดที่ 1: การอ่านออกเสียง (ข้อ 1-10)</option>
+                        <option value="set2">ชุดที่ 2: ความหมายคำศัพท์ (ข้อ 11-20)</option>
+                        <option value="set3">ชุดที่ 3: ป้ายและภาพโฆษณา (ข้อ 21-30)</option>
+                        <option value="set4">ชุดที่ 4: การสื่อสารและมารยาท (ข้อ 31-40)</option>
+                        <option value="set5">ชุดที่ 5: ชนิดของคำ (ข้อ 41-50)</option>
+                        <option value="set6">ชุดที่ 6: คำขวัญและข้อคิด (ข้อ 51-60)</option>
+                        <option value="set7">ชุดที่ 7: การเปรียบเทียบ (ข้อ 61-70)</option>
+                        <option value="set8">ชุดที่ 8: หลักภาษาไทย (ข้อ 71-80)</option>
+                        <option value="set9">ชุดที่ 9: นิทานและคติสอนใจ (ข้อ 81-90)</option>
+                        <option value="set10">ชุดที่ 10: ทบทวนความรู้รวม (ข้อ 91-100)</option>
+                        <option value="all">🎲 สุ่มข้อสอบ 10 ข้อ (จากคลัง 100 ข้อ)</option>
+                    </select>
+                </div>
+                <button onclick="restartQuiz()" class="text-xs bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold px-4 py-2 rounded-2xl border border-pink-300 transition flex items-center gap-1.5 btn-bounce">
+                    <i class="fa-solid fa-rotate-right"></i> เริ่มทำใหม่
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border-2 border-indigo-100 mb-4">
+                <div class="flex justify-between items-center text-xs font-bold text-slate-600 mb-2">
+                    <span id="quiz-progress-text" class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-kids">ข้อที่ 1 / 10</span>
+                    <span id="quiz-score-text" class="text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">คะแนน: 0 ⭐️</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-3.5 overflow-hidden p-0.5 border border-slate-200">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-500 to-pink-500 h-2.5 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Card Container -->
+            <div id="quiz-container" class="bg-white rounded-3xl cute-card border-2 border-indigo-100 p-5 sm:p-7 relative transition-all">
+                <!-- Dynamic Content Loaded by JS -->
+            </div>
+
+            <!-- Quiz Nav Buttons -->
+            <div class="flex justify-between items-center mt-4">
+                <button id="btn-prev" onclick="prevQuestion()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 btn-bounce">
+                    <i class="fa-solid fa-chevron-left"></i> ย้อนกลับ
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-2.5 rounded-2xl font-bold text-xs sm:text-sm shadow-md transition flex items-center gap-2 btn-bounce">
+                    ถัดไป <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: QUESTION BANK 100 ITEMS (HIDE SOLUTIONS BY DEFAULT) -->
+        <section id="sec-bank" class="tab-content hidden space-y-4">
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-indigo-100 cute-card">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5 border-b pb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-indigo-900 flex items-center gap-2 font-kids">
+                            <span>📚</span> คลังข้อสอบ NT ภาษาไทย (ครบ 100 ข้อ)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">กระจายตัวเลือกเฉลยสมดุล (กดที่ปุ่มเพื่อเปิดดูเฉลยและคำอธิบาย)</p>
+                    </div>
+                    <select id="bank-filter" onchange="filterBank(this.value)" class="bg-purple-50 border-2 border-purple-200 text-purple-900 text-xs sm:text-sm rounded-2xl p-2.5 font-bold outline-none">
+                        <option value="all">🌟 แสดงข้อสอบทั้งหมด (100 ข้อ)</option>
+                        <option value="ท ๑.๑">ตัวชี้วัด ท ๑.๑ (การอ่านออกเสียง & ความหมาย)</option>
+                        <option value="ท ๓.๑">ตัวชี้วัด ท ๓.๑ (การตีความจากสื่อ/ภาพ)</option>
+                        <option value="ท ๔.๑">ตัวชี้วัด ท ๔.๑ (หลักและการใช้ภาษาไทย)</option>
+                        <option value="ท ๕.๑">ตัวชี้วัด ท ๕.๑ (วรรณคดีและวรรณกรรม)</option>
+                    </select>
+                </div>
+
+                <div id="bank-questions-container" class="space-y-4 max-h-[75vh] overflow-y-auto pr-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LESSONS & MEDIA -->
+        <section id="sec-lessons" class="tab-content hidden space-y-4">
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-indigo-100 cute-card">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="text-2xl">🐥</span>
+                    <h2 class="text-lg font-bold text-indigo-900 font-kids">สรุปหลักภาษาไทย เตรียมสอบ NT ป.3</h2>
+                </div>
+                <p class="text-xs text-slate-500 mb-5">สรุปบทเรียนและประเด็นที่ออกสอบบ่อยๆ ให้อ่านทบทวนง่ายๆ</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Lesson Card 1 -->
+                    <div class="border-2 border-pink-200 bg-pink-50/50 p-4 rounded-3xl">
+                        <span class="inline-block px-3 py-1 bg-pink-200 text-pink-900 text-xs font-bold rounded-full mb-2">ตัวชี้วัด ท ๑.๑ ป.๓/๑</span>
+                        <h3 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-volume-high text-pink-500"></i> การอ่านออกเสียงคำ
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            เน้นอ่านคำที่มีตัวการันต์, คำควบกล้ำ, อักษรนำ และคำที่ออกเสียง อะ ครึ่งเสียง
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-2xl border border-pink-200 font-medium">
+                            <li class="flex justify-between"><span>• <b>โฆษณา</b></span> <span class="text-pink-600 font-bold">อ่านว่า [โคด-สะ-นา]</span></li>
+                            <li class="flex justify-between"><span>• <b>พิจารณา</b></span> <span class="text-pink-600 font-bold">อ่านว่า [พิ-จา-ระ-นา]</span></li>
+                            <li class="flex justify-between"><span>• <b>อุณหภูมิ</b></span> <span class="text-pink-600 font-bold">อ่านว่า [อุน-หะ-พูม]</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson Card 2 -->
+                    <div class="border-2 border-sky-200 bg-sky-50/50 p-4 rounded-3xl">
+                        <span class="inline-block px-3 py-1 bg-sky-200 text-sky-900 text-xs font-bold rounded-full mb-2">ตัวชี้วัด ท ๑.๑ ป.๓/๒</span>
+                        <h3 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-bookmark text-sky-500"></i> ความหมายของคำจากบริบท
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            ฝึกอ่านข้อความรอบข้างเพื่อวิเคราะห์ความหมายของคำศัพท์
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-2xl border border-sky-200 font-medium">
+                            <li>• <b>ร่มรื่น:</b> ร่มเย็นและทำให้รู้สึกสบาย</li>
+                            <li>• <b>บรรเทา:</b> ทุเลาลง หรือลดน้อยลง</li>
+                            <li>• <b>ทะนุถนอม:</b> เอาใจใส่ดูแลอย่างอ่อนโยน</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lesson Card 3 -->
+                    <div class="border-2 border-amber-200 bg-amber-50/50 p-4 rounded-3xl">
+                        <span class="inline-block px-3 py-1 bg-amber-200 text-amber-900 text-xs font-bold rounded-full mb-2">ตัวชี้วัด ท ๓.๑ ป.๓/๓</span>
+                        <h3 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-image text-amber-500"></i> การตีความจากภาพและป้าย
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            สังเกตรายละเอียดบนป้ายโฆษณา แผนผัง หรือภาพการ์ตูน เพื่อตอบคำถาม
+                        </p>
+                        <div class="bg-white p-3 rounded-2xl border border-amber-200 text-xs text-slate-700 font-medium">
+                            💡 <b>เคล็ดลับ:</b> สังเกตตัวเลข เวลา ราคา และคำเตือนบนป้ายให้ถี่ถ้วนก่อนเลือกคำตอบ
+                        </div>
+                    </div>
+
+                    <!-- Lesson Card 4 -->
+                    <div class="border-2 border-emerald-200 bg-emerald-50/50 p-4 rounded-3xl">
+                        <span class="inline-block px-3 py-1 bg-emerald-200 text-emerald-900 text-xs font-bold rounded-full mb-2">ตัวชี้วัด ท ๔.๑ ป.๓/๒</span>
+                        <h3 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-cubes text-emerald-500"></i> ชนิดของคำ (นาม, กริยา, สรรพนาม)
+                        </h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-2">
+                            จำแนกประเภทคำตามหน้าที่ในประโยค
+                        </p>
+                        <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-2xl border border-emerald-200 font-medium">
+                            <li>• <b>คำนาม:</b> ชื่อคน สัตว์ สิ่งของ สถานที่ (เช่น พ่อ, แมว)</li>
+                            <li>• <b>คำกริยา:</b> การกระทำ (เช่น วิ่ง, เก็บ, กิน)</li>
+                            <li>• <b>คำสรรพนาม:</b> คำใช้แทนคำนาม (เช่น เขา, เธอ, มัน)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: VOCABULARY GAME -->
+        <section id="sec-game" class="tab-content hidden">
+            <div class="bg-white p-6 rounded-3xl border-2 border-indigo-100 cute-card text-center">
+                <div class="inline-block bg-amber-100 text-amber-700 p-4 rounded-full mb-3 text-3xl shadow-inner animate-bounce">
+                    🎲
+                </div>
+                <h2 class="text-xl font-bold text-slate-800 font-kids">เกมทายคำอ่านภาษาไทย ป.3</h2>
+                <p class="text-xs text-slate-500 mb-6">ทายเสียงอ่านคำศัพท์สะสมดาวให้ได้มากที่สุด!</p>
+
+                <div id="game-box" class="bg-gradient-to-b from-indigo-50 to-purple-50 border-2 border-dashed border-indigo-200 p-6 rounded-3xl max-w-md mx-auto relative shadow-inner">
+                    <div class="text-xs text-indigo-600 font-bold mb-1" id="game-category">คำศัพท์ประจำตัวชี้วัด</div>
+                    <div class="text-3xl font-black text-indigo-900 mb-6 font-kids" id="game-word">โฆษณา</div>
+
+                    <div id="game-options" class="grid grid-cols-1 gap-3">
+                        <!-- Dynamic Game Buttons -->
+                    </div>
+
+                    <div id="game-feedback" class="mt-4 font-bold hidden text-sm"></div>
+                </div>
+
+                <div class="mt-6 flex justify-between items-center max-w-md mx-auto text-sm text-slate-600 px-2">
+                    <span class="font-bold">คะแนนสะสม: <strong id="game-score" class="text-amber-500 text-xl font-kids">0 ⭐️</strong></span>
+                    <button onclick="nextGameRound()" class="text-xs text-indigo-600 font-bold hover:underline flex items-center gap-1 btn-bounce">
+                        ข้ามคำนี้ <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PRINTABLE WORKSHEETS -->
+        <section id="sec-print" class="tab-content hidden">
+            <div class="no-print bg-amber-50 border-2 border-amber-200 text-amber-900 p-4 rounded-3xl mb-5 text-xs flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🖨️</span>
+                    <div>
+                        <strong>โหมดพิมพ์ใบงาน A4:</strong> เลือกชุดแบบทดสอบที่ต้องการพิมพ์แจกนักเรียน
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="print-set-select" onchange="changePrintSet(this.value)" class="bg-white border-2 border-amber-300 text-amber-900 text-xs rounded-2xl p-2 font-bold outline-none">
+                        <option value="set1">ชุดที่ 1 (ข้อ 1-10)</option>
+                        <option value="set2">ชุดที่ 2 (ข้อ 11-20)</option>
+                        <option value="set3">ชุดที่ 3 (ข้อ 21-30)</option>
+                        <option value="set4">ชุดที่ 4 (ข้อ 31-40)</option>
+                        <option value="set5">ชุดที่ 5 (ข้อ 41-50)</option>
+                        <option value="set6">ชุดที่ 6 (ข้อ 51-60)</option>
+                        <option value="set7">ชุดที่ 7 (ข้อ 61-70)</option>
+                        <option value="set8">ชุดที่ 8 (ข้อ 71-80)</option>
+                        <option value="set9">ชุดที่ 9 (ข้อ 81-90)</option>
+                        <option value="set10">ชุดที่ 10 (ข้อ 91-100)</option>
+                        <option value="all">พิมพ์คลังข้อสอบทั้งหมด 100 ข้อ</option>
+                    </select>
+                    <button onclick="window.print()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-2xl font-bold transition flex items-center gap-1.5 btn-bounce">
+                        <i class="fa-solid fa-print"></i> พิมพ์
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Sheet Area -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-300 print:border-none print:p-0">
+                <div class="text-center border-b-2 border-slate-800 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-900 font-prompt">แบบทดสอบเตรียมความสามารถด้านภาษาไทย (NT) ชั้นประถมศึกษาปีที่ 3</h2>
+                    <p class="text-xs text-slate-700 mt-1" id="print-sheet-title">ตอนที่ ๑ แบบเลือกตอบ ให้นักเรียนเลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว</p>
+                    
+                    <div class="mt-4 flex justify-between text-xs text-slate-800 border-t border-dashed border-slate-400 pt-3 max-w-lg mx-auto font-medium">
+                        <span>ชื่อ-นามสกุล: ............................................................................</span>
+                        <span>ชั้น ป.3/..... เลขที่ .....</span>
+                    </div>
+                </div>
+
+                <!-- Printable Questions List -->
+                <div id="printable-questions-list" class="space-y-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="no-print bg-white border-t border-slate-200 py-3.5 px-4 text-center text-xs text-slate-500 font-medium">
+        <p>© 2026 ระบบเตรียมสอบ NT ภาษาไทย ชั้นประถมศึกษาปีที่ 3 | คลังข้อสอบ 100 ข้อ กระจายตัวเลือกเฉลยสมดุล 🎈</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // FULL 100 EXAM QUESTIONS DATA WITH DISTRIBUTED ANSWERS (balanced across 0, 1, 2, 3)
+        const fullBankData = [
+            // --- SET 1: คำอ่านออกเสียง (1-10) ---
+            { id: 1, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "โฆษณา [ก. เผยแพร่ข้อความให้คนทั่วไปทราบ เพื่อชักจูงใจ]", question: "๑. ข้อใดอ่านออกเสียงคำว่า โฆษณา ได้ถูกต้อง", options: ["๑. [โค-สะ-นา]", "๒. [โคด-สะ-นา]", "๓. [โค-สะ-หนา]", "๔. [โคด-สะ-หนา]"], answer: 1, explanation: "โฆษณา อ่านว่า [โคด-สะ-นา] โดย โฆษ ออกเสียงเป็นแม่กด" },
+            { id: 2, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "พิจารณา [ก. คิดไตร่ตรองอย่างรอบคอบ]", question: "๒. ข้อใดอ่านออกเสียงคำว่า พิจารณา ได้ถูกต้อง", options: ["๑. [พิ-จา-นา]", "๒. [พิ-จาน-นา]", "๓. [ผิด-จา-ระ-นา]", "๔. [พิ-จา-ระ-นา]"], answer: 3, explanation: "พิจารณา อ่านออกเสียงว่า [พิ-จา-ระ-นา]" },
+            { id: 3, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "สามารถ [ก. ทำได้]", question: "๓. ข้อใดอ่านออกเสียงคำว่า สามารถ ได้ถูกต้อง", options: ["๑. [สา-มาด]", "๒. [สา-มะ-รด]", "๓. [สาม-มาด]", "๔. [สา-มาด-ถะ]"], answer: 0, explanation: "สามารถ อ่านว่า [สา-มาด] มี ร ถ ไม่ออกเสียง ร" },
+            { id: 4, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "อุณหภูมิ [น. ระดับความร้อนหรือความเย็น]", question: "๔. ข้อใดอ่านออกเสียงคำว่า อุณหภูมิ ได้ถูกต้อง", options: ["๑. [อุน-นะ-หะ-พู-มิ]", "๒. [อุน-หะ-พู-มิ]", "๓. [อุน-หะ-พูม]", "๔. [อุน-นะ-หะ-พูม]"], answer: 2, explanation: "อุณหภูมิ อ่านว่า [อุน-หะ-พูม]" },
+            { id: 5, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "เกียรติประวัติ [น. ชื่อเสียงที่ได้รับการยกย่อง]", question: "๕. ข้อใดอ่านออกเสียงคำว่า เกียรติ ได้ถูกต้อง", options: ["๑. [เกีย-รติ]", "๒. [เกียด]", "๓. [เกีย-ริด]", "๔. [เกียด-ติ]"], answer: 1, explanation: "เกียรติ อ่านว่า [เกียด] แม่กด" },
+            { id: 6, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "ธรรมชาติ [น. สิ่งที่เกิดขึ้นเองตามปกติ]", question: "๖. ข้อใดอ่านออกเสียงคำว่า ธรรมชาติ ได้ถูกต้อง", options: ["๑. [ทำ-มะ-ชาด]", "๒. [ทำ-ชาด]", "๓. [ทำ-มะ-ชา-ติ]", "๔. [ทำ-ระ-ชาด]"], answer: 0, explanation: "ธรรมชาติ อ่านว่า [ทำ-มะ-ชาด]" },
+            { id: 7, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "จักรพรรดิ [น. พระราชาผู้เป็นใหญ่]", question: "๗. ข้อใดอ่านออกเสียงคำว่า จักรพรรดิ ได้ถูกต้อง", options: ["๑. [จัก-พัด]", "๒. [จัก-กระ-พัด-ดิ]", "๓. [จัก-กระ-พัด]", "๔. [จัก-พัด-ดิ]"], answer: 2, explanation: "จักรพรรดิ อ่านว่า [จัก-กระ-พัด]" },
+            { id: 8, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "ปาฏิหาริย์ [น. สิ่งอัศจรรย์]", question: "๘. ข้อใดอ่านออกเสียงคำว่า ปาฏิหาริย์ ได้ถูกต้อง", options: ["๑. [ปา-ติ-หา-ริ-ยะ]", "๒. [ปา-ติ-หา]", "๓. [ปา-ติ-หาน-ริ]", "๔. [ปา-ติ-หาน]"], answer: 3, explanation: "ปาฏิหาริย์ มี ย์ ตัวการันต์ ไม่ออกเสียง อ่านว่า [ปา-ติ-หาน]" },
+            { id: 9, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "พยาบาล [น. ผู้ดูแลรักษาผู้ป่วย]", question: "๙. ข้อใดอ่านออกเสียงคำว่า พยาบาล ได้ถูกต้อง", options: ["๑. [เพีย-บาน]", "๒. [พะ-ยา-บาน]", "๓. [พาย-บาน]", "๔. [พะ-ยา-บาน-ละ]"], answer: 1, explanation: "พยาบาล อ่านว่า [พะ-ยา-บาน] อักษรนำออกเสียง อะ ครึ่งเสียง" },
+            { id: 10, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", contextHeader: "กษัตริย์ [น. พระมหากษัตริย์]", question: "๑๐. ข้อใดอ่านออกเสียงคำว่า กษัตริย์ ได้ถูกต้อง", options: ["๑. [กะ-สัด]", "๒. [กะ-สัด-ตริ]", "๓. [กะ-สัด-ตริ-ยะ]", "๔. [กะ-สาด]"], answer: 0, explanation: "กษัตริย์ อ่านว่า [กะ-สัด]" },
+
+            // --- SET 2: ความหมายของคำจากบริบท (11-20) ---
+            { id: 11, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "หลังโรงเรียนมีต้นไม้ใหญ่แผ่กิ่งก้านให้ร่มเงา บรรยากาศ ร่มรื่น นักเรียนจึงชอบมานั่งอ่านหนังสือและพักผ่อนในบริเวณนี้", question: "๑๑. คำว่า \"ร่มรื่น\" ในข้อความนี้หมายถึงอะไร", options: ["๑. เงียบเหงาและไม่มีผู้คน", "๒. สว่างและมีแดดส่องทั่วถึง", "๓. ร่มเย็นและทำให้รู้สึกสบาย", "๔. ชื้นแฉะและมีน้ำขังอยู่ทั่วไป"], answer: 2, explanation: "ร่มรื่น หมายถึง บริเวณที่มีร่มเงาของต้นไม้ ให้ความรู้สึกร่มเย็นสบาย" },
+            { id: 12, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "ต้นรู้สึกปวดแขนหลังจากช่วยพ่อยกของ เมื่อได้พัก อาการปวดก็ บรรเทา ลง จนต้นขยับแขนได้", question: "๑๒. คำว่า \"บรรเทา\" ในข้อความนี้หมายถึงอะไร", options: ["๑. ทุเลาหรือลดน้อยลง", "๒. หายไปอย่างถาวร", "๓. รุนแรงมากขึ้น", "๔. เกิดขึ้นซ้ำอีกครั้ง"], answer: 0, explanation: "บรรเทา หมายถึง อาการปวดลดน้อยลง หรือทุเลาลง" },
+            { id: 13, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "มะลิได้รับลูกแมวตัวหนึ่งจากคุณยาย เธอคอยให้อาหาร จัดที่นอนอบอุ่น และอุ้มมันอย่างเบามือ มะติดูแลลูกแมวด้วยความ ทะนุถนอม", question: "๑๓. คำว่า \"ทะนุถนอม\" ในข้อความนี้หมายถึงอะไร", options: ["๑. ฝึกฝนให้ทำตามคำสั่ง", "๒. เฝ้าดูห่างๆ ด้วยความกลัว", "๓. ตามใจให้ทำทุกอย่างที่ต้องการ", "๔. เอาใจใส่ดูแลอย่างอ่อนโยน"], answer: 3, explanation: "ทะนุถนอม หมายถึง คอยเอาใจใส่ดูแลอย่างอ่อนโยน" },
+            { id: 14, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "คุณครูชื่นชมแก้วว่าเป็นเด็กที่มีความ ขยันหมั่นเพียร ในการอ่านหนังสือ ทำให้สอบได้คะแนนดีเยี่ยม", question: "๑๔. คำว่า \"ขยันหมั่นเพียร\" หมายถึงอะไร", options: ["๑. ความเกียจคร้านและรอคอยโชค", "๒. ความอดทนและตั้งใจทำสม่ำเสมอ", "๓. ความฉลาดหลักแหลมแต่เกิด", "๔. ความมีน้ำใจแบ่งปันเพื่อน"], answer: 1, explanation: "ขยันหมั่นเพียร หมายถึง ตั้งใจและพยายามทำสิ่งนั้นอย่างสม่ำเสมอ" },
+            { id: 15, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "เจ้าจอมเป็นหมาที่ ซื่อสัตย์ มันจะเดินมารอนายที่หน้าประตูบ้านทุกวันไม่เคยขาด", question: "๑๕. คำว่า \"ซื่อสัตย์\" ในข้อความนี้มีความหมายตรงกับข้อใด", options: ["๑. สุจริต จงรักภักดี ไม่คดโกง", "๒. ฉลาดแสนรู้ จดจำเก่ง", "๓. ดุร้ายและเฝ้าบ้านได้ดี", "๔. น่ารักและชอบอ้อน"], answer: 0, explanation: "ซื่อสัตย์ หมายถึง ประพฤติตรง สุจริต จงรักภักดี" },
+            { id: 16, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "ในฤดูแล้ง น้ำในลำห้วย แห้งขอด จนมองเห็นก้อนหินและทรายที่อยู่ก้นบึง", question: "๑๖. คำว่า \"แห้งขอด\" หมายถึงอะไร", options: ["๑. น้ำไหลเชี่ยวมาก", "๒. น้ำใสสะอาดจนมองเห็นก้น", "๓. น้ำลดลงจนเกือบหมด", "๔. น้ำมีสีเขียวชื้นแฉะ"], answer: 2, explanation: "แห้งขอด หมายถึง น้ำแห้งลงจนเกือบหมดก้นบึง" },
+            { id: 17, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "เด็กๆ ช่วยกัน ทำความสะอาด ห้องเรียนจน สะอาดตา ทุกซอกทุกมุม", question: "๑๗. คำว่า \"สะอาดตา\" มีความหมายสอดคล้องกับข้อใด", options: ["๑. สว่างสไวยามค่ำคืน", "๒. มองดูเรียบร้อย สบายตา ไร้สิ่งสกปรก", "๓. มีสีสันสดใสสะดุดตา", "๔. มีกลิ่นหอมฟุ้ง"], answer: 1, explanation: "สะอาดตา หมายถึง มองดูเรียบร้อยสะอาดสะอ้าน" },
+            { id: 18, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "พ่อเตือนลูกๆ เสมอว่าให้ใช้จ่ายเงินอย่าง ประหยัด ละเว้นการซื้อของที่ไม่จำเป็น", question: "๑๘. คำว่า \"ประหยัด\" หมายถึงข้อใด", options: ["๑. ไม่ยอมใช้เงินเลยแม้แต่บาทเดียว", "๒. ยืมเงินผู้อื่นมาใช้ก่อน", "๓. ซื้อของราคาถูกที่สุดเสมอ", "๔. ยับยั้ง ตัดทอน ใช้จ่ายแต่พอควร"], answer: 3, explanation: "ประหยัด หมายถึง การใช้จ่ายอย่างระมัดระวัง พอเหมาะพอควร" },
+            { id: 19, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "ชาวบ้านร่วมมือกัน ก่อสร้าง ศาลาประชาคมหมู่บ้านจนสำเร็จด้วยความสามัคคี", question: "๑๙. คำว่า \"ก่อสร้าง\" มีความหมายตรงกับคำว่าอะไร", options: ["๑. ทำขึ้น สร้างขึ้น ให้เป็นรูปร่าง", "๒. รื้อถอนของเก่าออก", "๓. ซ่อมแซมส่วนที่สึกหรอ", "๔. ตกแต่งให้สวยงาม"], answer: 0, explanation: "ก่อสร้าง หมายถึง ปลูกสร้าง หรือทำขึ้นให้เป็นรูปร่าง" },
+            { id: 20, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๒", contextText: "นกน้อยปลูกรังบนต้นไม้ใหญ่ด้วยความ อดทน แม้จะมีลมพัดแรงก็ไม่ท้อถอย", question: "๒๐. คำว่า \"อดทน\" มีความหมายตรงกับข้อใด", options: ["๑. รีบร้อนทำให้เสร็จรวดเร็ว", "๒. ทนทาน ไม่ท้อถอยต่อความยากลำบาก", "๓. หลบซ่อนตัวเมื่อเกิดปัญหา", "๔. ขอความช่วยเหลือจากผู้อื่น"], answer: 1, explanation: "อดทน หมายถึง ทนทาน ต่อสู้ไม่ท้อถอย" },
+
+            // --- SET 3: ป้ายและภาพโฆษณา (21-30) ---
+            { id: 21, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", svgType: "poster_giraffe", question: "๒๑. จากป้ายโฆษณาสวนสัตว์ ยีราฟน้อยมีชื่อเล่นว่าอะไร", options: ["๑. มะลิ", "๒. ใบหม่อน", "๓. ใบบัว", "๔. ส้มโอ"], answer: 1, explanation: "จากป้ายระบุชื่อเล่นว่า 'ใบหม่อน'" },
+            { id: 22, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", svgType: "poster_giraffe", question: "๒๒. บัตรเข้าชมสวนสัตว์สำหรับเด็กมีราคาเท่าใด", options: ["๑. ๕๐ บาท", "๒. ๑๐๐ บาท", "๓. ๑๕๐ บาท", "๔. เข้าชมฟรี"], answer: 0, explanation: "จากป้ายระบุราคาเด็ก ๕๐ บาท" },
+            { id: 23, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", svgType: "poster_giraffe", question: "๒๓. รอบการแสดงโชว์รอบเช้าจัดขึ้นเวลาใด", options: ["๑. ๑๐.๐๐ น.", "๒. ๑๔.๐๐ น.", "๓. ๐๙.๐๐ น.", "๔. ๑๖.๐๐ น."], answer: 2, explanation: "ป้ายระบุรอบเช้าเวลา ๐๙.๐๐ น." },
+            { id: 24, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", svgType: "poster_giraffe", question: "๒๔. ยีราฟน้อยใบหม่อนมีอายุเท่าใด", options: ["๑. ๑ ปี", "๒. ๒ ปี", "๓. ๓ ปี", "๔. ๕ เดือน"], answer: 3, explanation: "ระบุบนป้ายว่าอายุ ๕ เดือน" },
+            { id: 25, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", svgType: "poster_giraffe", question: "๒๕. คำถามในข้อใดไม่สามารถหาคำตอบได้จากป้ายโฆษณา", options: ["๑. ยีราฟน้อยหนักกี่กิโลกรัม", "๒. ยีราฟน้อยชื่ออะไร", "๓. บัตรผู้ใหญ่ราคาเท่าใด", "๔. สวนสัตว์เปิดการแสดงรอบใดบ้าง"], answer: 0, explanation: "บนป้ายไม่ได้ระบุเรื่องน้ำหนักของยีราฟ" },
+            { id: 26, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", contextText: "ป้ายเตือน: \"โปรดถอดรองเท้าก่อนเข้าห้องคอมพิวเตอร์ และห้ามนำอาหารเข้ามาทาน\"", question: "๒๖. ข้อใดปฏิบัติตามป้ายเตือนได้ถูกต้อง", options: ["๑. ถือขนมเข้าไปกินขณะเล่นคอมพิวเตอร์", "๒. ถอดรองเท้าไว้หน้าห้องแล้วเดินเข้าห้อง", "๓. สวมรองเท้าแตะเข้าไปในห้อง", "๔. นำน้ำหวานเข้าไปดื่มขณะพิมพ์งาน"], answer: 1, explanation: "ปฏิบัติตามป้ายโดยการถอดรองเท้าและไม่นำอาหารเข้ามา" },
+            { id: 27, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", contextText: "ประกาศ: \"ขอเชิญชวนนักเรียนร่วมบริจาคหนังสือเก่าที่ไม่ได้ใช้ เพื่อส่งมอบให้น้องๆ โรงเรียนชายขอบ\"", question: "๒๗. วัตถุประสงค์ของประกาศนี้คืออะไร", options: ["๑. ขายหนังสือมือสองราคาถูก", "๒. รับสมัครนักเรียนเข้าร่วมแข่งขัน", "๓. ชวนบริจาคหนังสือแบ่งปันให้น้อง", "๔. ประกาศรับครูอาสา"], answer: 2, explanation: "ระบุชัดเจนว่าเชิญชวนบริจาคหนังสือเพื่อส่งต่อให้น้องๆ" },
+            { id: 28, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", contextText: "ป้ายจราจร: \"ระวังคนข้ามถนน ข้างหน้าเป็นเขตโรงเรียน\"", question: "๒๘. ผู้ขับขี่รถยนต์ควรปฏิบัติอย่างไรเมื่อเห็นป้ายนี้", options: ["๑. บีบแตรเสียงดังเพื่อให้เด็กหลบ", "๒. เร่งความเร็วเพื่อให้ผ่านไปโดยไว", "๓. จอดรถทันทีกลางถนน", "๔. ชะลอความเร็วและระมัดระวังคนข้ามถนน"], answer: 3, explanation: "ควรชะลอความเร็วเมื่อเข้าเขตโรงเรียน" },
+            { id: 29, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", contextText: "คำแนะนำ: \"ดื่มน้ำสะอาดวันละ ๘ แก้ว ช่วยให้ผิวพรรณสดใสและร่างกายสดชื่น\"", question: "๒๙. ข้อใดกล่าวถึงประโยชน์ของการดื่มน้ำได้ถูกต้อง", options: ["๑. ช่วยให้ร่างกายสดชื่นและผิวพรรณดี", "๒. ทำให้ไม่ต้องกินอาหารมื้อหลัก", "๓. ช่วยให้เรียนหนังสือเก่งขึ้นทันที", "๔. ทำให้ไม่ต้องออกกำลังกาย"], answer: 0, explanation: "ตรงตามข้อความคือช่วยให้ผิวพรรณสดใสและร่างกายสดชื่น" },
+            { id: 30, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๓", contextText: "ป้ายถังขยะสีเขียว: \"ขยะเปียก / เศษอาหาร\"", question: "๓๐. ข้อใดควรทิ้งลงในถังขยะสีเขียวนี้", options: ["๑. ขวดพลาสติก", "๒. เปลือกกล้วยและเศษผัก", "๓. ถ่านไฟฉายใช้แล้ว", "๔. กล่องโฟมใส่ข้าว"], answer: 1, explanation: "เปลือกกล้วยและเศษผักเป็นขยะเปียก" },
+
+            // --- SET 4: การสื่อสารและมารยาท (31-40) ---
+            { id: 31, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", svgType: "dialog_apology", question: "๓๑. เมื่อเพื่อนกล่าวคำว่า \"เราขอโทษนะที่ทำสไลเดอร์เลอะ\" ควรพูดตอบอย่างไร", options: ["๑. โกรธแล้ว ไม่ต้องมาคุยกัน", "๒. ไม่เป็นไรจ้ะ เราช่วยกันเช็ดได้", "๓. ทำไมทำแย่แบบนี้", "๔. ไปฟ้องคุณครูดีกว่า"], answer: 1, explanation: "การให้อภัยและเสนอช่วยกันแก้ไขเป็นการสื่อสารที่ดี" },
+            { id: 32, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๒. เมื่อได้รับของขวัญวันเกิดจากผู้ใหญ่ ควรพูดว่าอย่างไรพร้อมยกมือไหว้", options: ["๑. ไม่เป็นไรครับ/ค่ะ", "๒. ขอโทษครับ/ค่ะ", "๓. ขอบพระคุณมากครับ/ค่ะ", "๔. ยินดีครับ/ค่ะ"], answer: 2, explanation: "เมื่อผู้ใหญ่ให้ของ ต้องยกมือไหว้และกล่าว 'ขอบพระคุณมากครับ/ค่ะ'" },
+            { id: 33, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๓. หากต้องการเดินผ่านคุณครูที่กำลังยืนคุยกันอยู่ ควรปฏิบัติอย่างไร", options: ["๑. วิ่งแทรกกลางวงทันที", "๒. ส่งเสียงดังเพื่อให้ครูหลบทาง", "๓. ยืนรอจนครูเดินหนีไปเอง", "๔. ก้มตัวลงเล็กน้อยพร้อมกล่าว ขออนุญาตครับ/ค่ะ"], answer: 3, explanation: "การก้มตัวและกล่าวขออนุญาตแสดงถึงมารยาทที่นอบน้อม" },
+            { id: 34, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๔. เมื่อทำยางลบของเพื่อนตกพื้นโดยไม่ได้ตั้งใจ ควรพูดอย่างไร", options: ["๑. ขอโทษนะจ้ะ เดี๋ยวเราเก็บขึ้นมาให้", "๒. ยางลบเธอวางไม่ดีเอง", "๓. ไม่เห็นจะเป็นอะไรเลย", "๔. ช่างมันเถอะ ยางลบเก่าแล้ว"], answer: 0, explanation: "กล่าวขอโทษเมื่อทำผิดหรือทำของผู้อื่นตก" },
+            { id: 35, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๕. หากต้องการยืมดินสอจากเพื่อน ควรใช้คำพูดในข้อใด", options: ["๑. เอาดินสอมาให้เราเดี๋ยวนี้", "๒. เราขอยืมดินสอหน่อยได้ไหมจ๊ะ", "๓. ดินสอนี้เราขอนะ", "๔. ส่งดินสอมาซะดีๆ"], answer: 1, explanation: "ขอร้องอย่างสุภาพโดยใช้คำว่า 'ขอยืม...หน่อยได้ไหมจ๊ะ'" },
+            { id: 36, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๖. ข้อใดเป็นมารยาทในการฟังและการพูดที่ดีในห้องเรียน", options: ["๑. พูดแทรกขึ้นมาทันทีเมื่อสงสัย", "๒. กระซิบคุยกับเพื่อนข้างๆ ตลอดเวลา", "๓. ตั้งใจฟังครูสอน และยกมือก่อนถาม", "๔. นั่งเล่นเกมมือถือขณะครูอธิบาย"], answer: 2, explanation: "ตั้งใจฟังและยกมือก่อนถามเป็นมารยาทที่ดี" },
+            { id: 37, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๗. เมื่อคุณครูถามว่า \"มีใครไม่เข้าใจตรงไหนไหม\" หากเราไม่เข้าใจควรพูดอย่างไร", options: ["๑. ครูสอนไม่รู้เรื่องเลย", "๒. นั่งเงียบๆ ไม่ยอมบอก", "๓. หัวเราะเพื่อนที่ถามคำถาม", "๔. คุณครูช่วยอธิบายตรงนี้ให้อีกครั้งได้ไหมครับ/ค่ะ"], answer: 3, explanation: "สอบถามด้วยน้ำเสียงสุภาพและตรงประเด็น" },
+            { id: 38, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๘. คำพูดในข้อใดแสดงถึงความมีน้ำใจและเอื้อเฟื้อเผื่อแผ่", options: ["๑. ให้เราช่วยถือของไหมจ๊ะ", "๒. ถือเองสิ ไม่ใช่เรื่องของเรา", "๓. ของหนักขนาดนี้ยกได้ไง", "๔. สมน้ำหน้า ยกไม่ไหวล่ะสิ"], answer: 0, explanation: "เสนอความช่วยเหลือด้วยมิตรภาพ" },
+            { id: 39, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๓๙. การทักทายเพื่อนใหม่ในวันเปิดเทอมวันแรก ข้อใดเหมาะสมที่สุด", options: ["๑. เธอบ้านอยู่ที่ไหน มีเงินกี่บาท", "๒. สวัสดีจ้ะ เธอชื่ออะไรเหรอ เรามาเป็นเพื่อนกันนะ", "๓. ทำไมใส่เสื้อเก่าจัง", "๔. ยืนมองหน้าแล้วเดินหนี"], answer: 1, explanation: "กล่าวทักทายและแนะนำตัวด้วยรอยยิ้ม" },
+            { id: 40, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๕", question: "๔๐. เมื่อเพื่อนกล่าวแสดงความยินดีที่เราสอบได้ที่ ๑ ควรตอบว่าอย่างไร", options: ["๑. แน่อยู่แล้ว เราเก่งที่สุด", "๒. ขอบใจมากนะจ้ะ เธอเองก็เก่งเหมือนกัน", "๓. เรื่องแค่นี้ใครๆ ก็ทำได้", "๔. ไม่ต้องมาร่วมยินดีหรอก"], answer: 1, explanation: "ถ่อมตนและกล่าวขอบใจเพื่อน" },
+
+            // --- SET 5: ชนิดของคำ (41-50) ---
+            { id: 41, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", contextText: "ประโยค: \"เด็กหญิง (๑) ถือ ตะกร้า เดินเข้าไปใน (๒) สวน เธอ (๓) เลือกเก็บ มะม่วง (๔) ที่สุกแล้ว\"", question: "๔๑. คำหมายเลขใดเป็น คำสรรพนาม (คำใช้แทนคำนาม)", options: ["๑. หมายเลข ๑ (เด็กหญิง)", "๒. หมายเลข ๒ (สวน)", "๓. หมายเลข ๓ (เธอ)", "๔. หมายเลข ๔ (มะม่วง)"], answer: 2, explanation: "'เธอ' เป็นคำสรรพนามใช้แทนเด็กหญิง" },
+            { id: 42, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", contextText: "ประโยค: \"คุณตา (๑) รด (๒) น้ำต้นไม้ บริเวณ หน้าบ้าน (๓) ทุกเช้า\"", question: "๔๒. คำหมายเลขใดเป็น คำกริยา (การกระทำ)", options: ["๑. หมายเลข ๑ (คุณตา)", "๒. หมายเลข ๒ (รด)", "๓. หมายเลข ๓ (หน้าบ้าน)", "๔. ทุกเช้า"], answer: 1, explanation: "'รด' เป็นคำกริยาแสดงอาการรดน้ำ" },
+            { id: 43, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", contextText: "ประโยค: \"โรงเรียน (๑) ของเรามี ต้นไม้ (๒) ร่มรื่น นักเรียน (๓) ชอบ วิ่งเล่น (๔)\"", question: "๔๓. คำหมายเลขใดเป็น คำนาม (ชื่อเรียกคน สัตว์ สิ่งของ สถานที่)", options: ["๑. หมายเลข ๑ (โรงเรียน)", "๒. หมายเลข ๔ (วิ่งเล่น)", "๓. คำว่า ร่มรื่น", "๔. คำว่า ชอบ"], answer: 0, explanation: "'โรงเรียน' เป็นคำนามบอกสถานที่" },
+            { id: 44, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๔. ข้อใดมีคำกริยาอยู่ในประโยค", options: ["๑. กระเป๋านักเรียนสีฟ้า", "๒. คุณครูท่านนั้น", "๓. บ้านหลังใหญ่", "๔. น้องนอนหลับบนเตียง"], answer: 3, explanation: "'นอนหลับ' เป็นคำกริยา" },
+            { id: 45, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๕. คำที่ขีดเส้นใต้ในประโยค \"<u>เขา</u>กำลังเขียนหนังสือ\" เป็นคำชนิดใด", options: ["๑. คำสรรพนาม", "๒. คำนาม", "๓. คำกริยา", "๔. คำวิเศษณ์"], answer: 0, explanation: "'เขา' เป็นคำสรรพนาม" },
+            { id: 46, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๖. คำว่า \"แมว\" ในประโยค \"แมวจับหนู\" จัดเป็นคำชนิดใด", options: ["๑. คำกริยา", "๒. คำนาม", "๓. คำสรรพนาม", "๔. คำเชื่อม"], answer: 1, explanation: "'แมว' เป็นคำนามเรียกชื่อสัตว์" },
+            { id: 47, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๗. ข้อใดรวมคำที่เป็น \"คำนาม\" ทั้งหมด", options: ["๑. วิ่ง, กระโดด, หัวเราะ", "๒. ฉัน, เธอ, มัน", "๓. พ่อ, พัดลม, โรงพยาบาล", "๔. สวย, ดี, ใหญ่"], answer: 2, explanation: "พ่อ (คน), พัดลม (สิ่งของ), โรงพยาบาล (สถานที่) เป็นคำนามทั้งหมด" },
+            { id: 48, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๘. ข้อใดรวมคำที่เป็น \"คำกริยา\" ทั้งหมด", options: ["๑. หนังสือ, ปากกา, สมุด", "๒. ท่าน, คุณ, เขา", "๓. สนุก, ดีใจ, เสียใจ", "๔. ร้องเพลง, ว่ายน้ำ, อ่านหนังสือ"], answer: 3, explanation: "ร้องเพลง, ว่ายน้ำ, อ่านหนังสือ แสดงการกระทำทั้งหมด" },
+            { id: 49, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๔๙. คำสรรพนามในข้อใดใช้แทนผู้ฟังในการพูดคุย", options: ["๑. คุณ", "๒. ผม", "๓. เขา", "๔. มัน"], answer: 0, explanation: "'คุณ' หรือ 'เธอ' เป็นสรรพนามแทนผู้ฟัง" },
+            { id: 50, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๒", question: "๕๐. คำว่า \"บิน\" ในประโยค \"นกบินบนท้องฟ้า\" เป็นคำชนิดใด", options: ["๑. คำนาม", "๒. คำกริยา", "๓. คำสรรพนาม", "๔. คำขยาย"], answer: 1, explanation: "'บิน' เป็นการกระทำของนก จึงเป็นคำกริยา" },
+
+            // --- SET 6: คำขวัญและข้อคิด (51-60) ---
+            { id: 51, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๑. คำขวัญในข้อใดสอดคล้องกับการขับขี่อย่างปลอดภัย", options: ["๑. อ่านหนังสือวันละนิด เพิ่มพูนปัญญา", "๒. สวมหมวกนิรภัย ใส่ใจชีวิต ก่อนคิดเดินทาง", "๓. ปิดไฟเมื่อไม่ใช้ ร่วมใจประหยัดพลังงาน", "๔. แยกขยะก่อนทิ้ง รักษาสิ่งแวดล้อม"], answer: 1, explanation: "การสวมหมวกนิรภัยรณรงค์ความปลอดภัยในการขับขี่" },
+            { id: 52, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๒. \"ข้ามถนนตรงทางม้าลาย ลดอันตราย เพิ่มความปลอดภัย\" เป็นคำขวัญเกี่ยวกับเรื่องใด", options: ["๑. การรักษาความสะอาด", "๒. การประหยัดไฟฟ้า", "๓. การเคารพกฎจราจร", "๔. การออกกำลังกาย"], answer: 2, explanation: "ทางม้าลายเกี่ยวกับกฎจราจรและความปลอดภัยบนถนน" },
+            { id: 53, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๓. คำขวัญ \"ร่วมแรงร่วมใจ ปลูกต้นไม้ เพิ่มความสดใสให้โรงเรียน\" สนับสนุนเรื่องใด", options: ["๑. การอนุรักษ์สิ่งแวดล้อมและธรรมชาติ", "๒. การประหยัดเงินออม", "๓. การตั้งใจเรียนหนังสือ", "๔. การเล่นกีฬาเล่นเกม"], answer: 0, explanation: "การปลูกต้นไม้เพิ่มความสดใสเป็นการดูแลสิ่งแวดล้อม" },
+            { id: 54, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๔. ข้อใดคือคำคล้องจองที่เติมในช่องว่างได้ถูกต้อง \"เด็กดีมีวินัย ..................\"", options: ["๑. กินอาหารอร่อย", "๒. ไปเล่นสวนสนุก", "๓. นอนหลับฝันดี", "๔. ใฝ่หาความรู้"], answer: 3, explanation: "'วินัย' คล้องจองกับ 'ใฝ่'" },
+            { id: 55, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๕. คำขวัญวันเด็กมุ่งเน้นส่งเสริมให้เด็กเป็นคนอย่างไร", options: ["๑. เป็นคนดี มีความรู้ มีคุณธรรม", "๒. เป็นคนเล่นเกมเก่ง", "๓. เป็นคนแต่งตัวสวยงาม", "๔. เป็นคนใช้จ่ายเงินเก่ง"], answer: 0, explanation: "เน้นการเป็นคนดี มีความรู้ และคุณธรรม" },
+            { id: 56, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๖. คำขวัญ \"ประหยัดน้ำวันละนิด ช่วยชีวิตโลกสดใส\" รณรงค์เรื่องใด", options: ["๑. การดื่มน้ำหวานแทนน้ำเปล่า", "๒. การใช้น้ำอย่างคุ้มค่าไม่ทิ้งขว้าง", "๓. การเล่นสงกรานต์", "๔. การว่ายน้ำออกกำลังกาย"], answer: 1, explanation: "ประหยัดน้ำเพื่ออนุรักษ์ทรัพยากร" },
+            { id: 57, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๗. ข้อใดเป็นคำขวัญรณรงค์ต่อต้านยาเสพติด", options: ["๑. ออมวันละนิด ชีวิตแจ่มใส", "๒. สะอาดกาย สบายใจ", "๓. ยาเสพติดมีพิษภัย ร่วมใจหลีกเลี่ยง", "๔. สามัคคีคือพลัง"], answer: 2, explanation: "เตือนภัยและชวนหลีกเลี่ยงยาเสพติด" },
+            { id: 58, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๘. คำขวัญ \"ห้องสมุดดั่งคลังความรู้ ชวนกันไปดูอ่านหนังสือ\" ส่งเสริมสิ่งใด", options: ["๑. การเล่นซ่อนหาในห้องสมุด", "๒. การรับประทานขนม", "๓. การยืมเงินเพื่อน", "๔. นิสัยรักการอ่านและการเรียนรู้"], answer: 3, explanation: "ส่งเสริมการเข้าห้องสมุดอ่านหนังสือ" },
+            { id: 59, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๕๙. สัมผัสคล้องจองของคำขวัญมักมีลักษณะอย่างไร", options: ["๑. มีเสียงสระและมาตราตัวสะกดเดียวกัน", "๒. มีจำนวนพยางค์เท่ากันเป๊ะๆ เท่านั้น", "๓. ต้องขึ้นต้นด้วยพยัญชนะเดียวกัน", "๔. ต้องเป็นคำภาษาต่างประเทศ"], answer: 0, explanation: "คำสัมผัสใช้สระและตัวสะกดมาตราเดียวกัน" },
+            { id: 60, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๕", question: "๖๐. เติมคำคล้องจอง: \"รู้หน้าที่ ขยันเรียนรู้ ...............\"", options: ["๑. กินของอร่อย", "๒. เชิดชูคุณธรรม", "๓. สนุกสนานจริง", "๔. วิ่งเล่นสบาย"], answer: 1, explanation: "'เรียนรู้' คล้องจองกับ 'เชิดชู'" },
+
+            // --- SET 7: การเปรียบเทียบ (61-70) ---
+            { id: 61, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", contextText: "นารีอ่านหนังสือทบทวนบทเรียนทุกวัน ส่วนปรีชาชอบเล่นเกมจนดึกและไม่อ่านหนังสือ", question: "๖๑. จากข้อความ ผลลัพธ์ของการสอบน่าจะเป็นอย่างไร", options: ["๑. ปรีชาสอบได้คะแนนเต็ม", "๒. นารีน่าจะได้คะแนนสอบดีกว่าปรีชา", "๓. ทั้งสองคนสอบได้คะแนนเท่ากัน", "๔. นารีสอบตก"], answer: 1, explanation: "คนที่ขยันอ่านหนังสือย่อมมีแนวโน้มทำข้อสอบได้ดีกว่า" },
+            { id: 62, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", contextText: "บ้านของกล้าแยกขยะก่อนทิ้งเสมอ ส่วนบ้านของก้องทิ้งขยะรวมกันทุกประเภท", question: "๖๒. การกระทำของบ้านกล้ามีประโยชน์อย่างไรเมื่อเทียบกับบ้านก้อง", options: ["๑. ทำให้ขยะมีปริมาณเพิ่มขึ้น", "๒. ทำให้เสียเวลาโดยเปล่าประโยชน์", "๓. ช่วยให้รีไซเคิลขยะได้ง่ายและลดภาวะโลกร้อน", "๔. ไม่มีความแตกต่างกัน"], answer: 2, explanation: "การแยกขยะช่วยการรีไซเคิลและลดสิ่งแวดล้อมเป็นพิษ" },
+            { id: 63, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", contextText: "มะลิใช้วิธีเดินมาโรงเรียนเพราะบ้านอยู่ใกล้ ส่วนตั้มให้พ่อขับรถยนต์มาส่งทุกวัน", question: "๖๓. การเดินมาโรงเรียนของมะลิมีข้อดีอย่างไร", options: ["๑. ทำให้มาโรงเรียนสายกว่าคนอื่นเสมอ", "๒. เหนื่อยจนเรียนหนังสือไม่รู้เรื่อง", "๓. เปลืองเงินค่าเดินทาง", "๔. ได้ออกกำลังกายและช่วยลดมลพิษ"], answer: 3, explanation: "การเดินช่วยให้ร่างกายแข็งแรงและประหยัดพลังงาน" },
+            { id: 64, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", contextText: "ออมเงินวันละ ๕ บาททุกวัน เมื่อครบ ๑ เดือน ออมจะมีเงินเก็บมากกว่าคนที่ไม่ได้ออม", question: "๖๔. ข้อความนี้ตรงกับคำสุภาษิตสอนใจข้อใด", options: ["๑. เก็บหอมรอมริบ", "๒. ตำน้ำพริกละลายแม่น้ำ", "๓. จับปลาสองมือ", "๔. วัวหายล้อมคอก"], answer: 0, explanation: "การทยอยเก็บทีละน้อยเรียกว่า เก็บหอมรอมริบ" },
+            { id: 65, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", contextText: "การรับประทานผักผลไม้ช่วยให้ขับถ่ายสะดวก แต่การรับประทานแต่เนื้อสัตว์และขนมหวานอาจทำให้ท้องผูก", question: "๖๕. ข้อสรุปใดถูกต้อง", options: ["๑. ขนมหวานดีต่อสุขภาพที่สุด", "๒. ผักผลไม้มีเส้นใยช่วยระบบขับถ่าย", "๓. ไม่ควรกินผักผลไม้เลย", "๔. เนื้อสัตว์ช่วยแก้ท้องผูก"], answer: 1, explanation: "ผักผลไม้มีกากใยช่วยการขับถ่าย" },
+            { id: 66, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", question: "๖๖. เปรียบเทียบความหมาย: \"บริสุทธิ์\" ตรงข้ามกับคำว่าอะไร", options: ["๑. สะอาด", "๒. สกปรก / มีมลทิน", "๓. สดใส", "๔. แจ่มแจ้ง"], answer: 1, explanation: "บริสุทธิ์ ตรงข้ามกับ สกปรกหรือมีมลทิน" },
+            { id: 67, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", question: "๖๗. เปรียบเทียบความหมาย: \"ขยัน\" ตรงข้ามกับคำว่าอะไร", options: ["๑. อดทน", "๒. หมั่นเพียร", "๓. เกียจคร้าน", "๔. ตั้งใจ"], answer: 2, explanation: "ขยัน ตรงข้ามกับ เกียจคร้าน" },
+            { id: 68, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", question: "๖๘. เปรียบเทียบคำ: \"กว้าง\" มีความหมายตรงข้ามกับข้อใด", options: ["๑. ใหญ่", "๒. ยาว", "๓. สูง", "๔. แคบ"], answer: 3, explanation: "กว้าง ตรงข้ามกับ แคบ" },
+            { id: 69, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", question: "๖๙. ข้อใดมีความหมายคล้ายคลึงกับคำว่า \"เมตตา\"", options: ["๑. กรุณา / เอ็นดู", "๒. โกรธเคือง", "๓. อิจฉา", "๔. หวาดกลัว"], answer: 0, explanation: "เมตตา มีความหมายคล้าย กรุณา" },
+            { id: 70, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๗", question: "๗๐. คำว่า \"มืด\" ตรงข้ามกับคำว่าอะไร", options: ["๑. ดำ", "๒. สว่าง", "๓. เงียบ", "๔. เย็น"], answer: 1, explanation: "มืด ตรงข้ามกับ สว่าง" },
+
+            // --- SET 8: หลักภาษาไทย (71-80) ---
+            { id: 71, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๑. คำในข้อใดสะกดถูกต้องตามมาตราแม่กด", options: ["๑. ตรวดสอบ", "๒. ตรวจสอง", "๓. ตรวจสอบ", "๔. ตรวตสอบ"], answer: 2, explanation: "'ตรวจสอบ' สะกดด้วย จ จาน ในแม่กด" },
+            { id: 72, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๒. ข้อใดเป็นคำควบกล้ำแท้ทั้งหมด", options: ["๑. จริง, สร้าง, เสริม", "๒. ทราบ, ทรง, ทราย", "๓. พุด, พุฒ, พุธ", "๔. กราบ, ปลูก, ควาย"], answer: 3, explanation: "กราบ (กร), ปลูก (ปล), ควาย (คว) ออกเสียงควบกล้ำพร้อมกัน" },
+            { id: 73, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๓. ข้อใดเป็นคำควบไม่แท้ (ออกเสียงเฉพาะพยัญชนะตัวแรก)", options: ["๑. จริง", "๒. กว้าง", "๓. ขวาน", "๔. พร้อม"], answer: 0, explanation: "'จริง' ไม่ออกเสียง ร ออกเสียงเฉพาะ จ" },
+            { id: 74, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๔. คำในข้อใดมีอักษรนำ (ออกเสียง อะ ครึ่งเสียง)", options: ["๑. กาแฟ", "๒. ขนม", "๓. โรงเรียน", "๔. ปากกา"], answer: 1, explanation: "'ขนม' อ่านว่า [ขะ-หนม] มี ข เป็นอักษรนำ" },
+            { id: 75, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๕. ข้อใดสะกดคำว่า \"อนุญาต\" ได้ถูกต้อง", options: ["๑. อนุญาติ", "๒. อะนุญาต", "๓. อนุญาต", "๔. อนุญาติต"], answer: 2, explanation: "อนุญาต ไม่มี สระ อิ บน ต" },
+            { id: 76, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๖. ข้อใดสะกดคำว่า \"รสชาติ\" ได้ถูกต้อง", options: ["๑. รสชาต", "๒. รถชาติ", "๓. รดชาด", "๔. รสชาติ"], answer: 3, explanation: "รสชาติ มี ติ อยู่ในแม่กด" },
+            { id: 77, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๗. คำว่า \"ผลไม้\" ตัว ล อยู่ในมาตราตัวสะกดแม่ใด", options: ["๑. แม่กน", "๒. แม่กม", "๓. แม่กด", "๔. แม่กบ"], answer: 0, explanation: "ล อยู่ในมาตราแม่กน ออกเสียง น" },
+            { id: 78, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๘. ข้อใดใช้เครื่องหมายทัพยามุข (ไม้ยมก \"ๆ\") ได้ถูกต้อง", options: ["๑. เด็กวิ่งเล่นๆ ในสนามๆ", "๒. เด็กๆ วิ่งเล่นในสนาม", "๓. เด็กวิ่งๆ เล่นในสนาม", "๔. เด็กเล่นๆ สนาม"], answer: 1, explanation: "เด็กๆ ใช้ซ้ำคำว่า เด็ก" },
+            { id: 79, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๗๙. คำในข้อใดอยู่ในมาตราแม่กม (สะกดด้วย ม)", options: ["๑. รสชื่น / ร่มรื่น", "๒. ส้ม / ความสุข", "๓. สนาม / ชุมชน", "๔. ดำ / ขาว"], answer: 2, explanation: "สนาม และ ชุมชน สะกดด้วย ม (แม่กม)" },
+            { id: 80, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๘๐. คำว่า \"กษัตริย์\" ตัว ย์ เรียกว่าอะไร", options: ["๑. ไม้ไต่คู้", "๒. ไม้ยมก", "๓. เครื่องหมายอัศเจรีย์", "๔. ไม้ทัณฑฆาต (ตัวการันต์)"], answer: 3, explanation: "ย์ คือ ไม้ทัณฑฆาต กำกับไม่ออกเสียง" },
+
+            // --- SET 9: นิทานและคติสอนใจ (81-90) ---
+            { id: 81, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", contextText: "กระรอกตัวหนึ่งขยันเก็บอาหารไว้ในโพรงไม้ตลอดฤดูร้อน เมื่อถึงฤดูหนาวและมีฝนตกหนัก กระรอกจึงมีอาหารกินอยู่อย่างสบาย โดยไม่ต้องออกไปเผชิญความยากลำบาก", question: "๘๑. นิทานเรื่องนี้สอนข้อคิดตรงกับเรื่องใด", options: ["๑. การเตรียมพร้อมและรู้จักรอบคอบ", "๒. การแบ่งปันให้ผู้อื่น", "๓. การเอาตัวรอดคนเดียว", "๔. การนอนหลับพักผ่อนมากเกินไป"], answer: 0, explanation: "สอนให้รู้จักเตรียมพร้อมรับมือกับอนาคต" },
+            { id: 82, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", contextText: "มดตัวน้อยตกลงไปในน้ำ หงส์เห็นจึงทิ้งใบไม้ลงไปให้มดเกาะขึ้นมา ต่อมามีนายพรานจะยิงหงส์ มดจึงกัดที่เท้าของนายพรานจนทำลูกธนูหลุดมือ หงส์จึงบินหนีไปได้", question: "๘๒. นิทานเรื่องนี้แสดงถึงคุณธรรมข้อใด", options: ["๑. ความกล้าหาญในการต่อสู้", "๒. ความกตัญญูรู้คุณและการตอบแทน", "๓. ความฉลาดในการล่าสัตว์", "๔. ความอดทนต่อความเจ็บปวด"], answer: 1, explanation: "การตอบแทนผู้ที่มีพระคุณเรียกว่าความกตัญญู" },
+            { id: 83, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", contextText: "นกกระสาเห็นก้างติดคอจระเข้ จึงช่วยคาบก้างออกมาให้ แต่จระเข้กลับอ้าปากจะงับนกกระสา", question: "๘๓. สัตว์ชนิดใดในเรื่องที่ไม่รู้จักคุณคน", options: ["๑. นกกระสา", "๒. ทั้งสองตัว", "๓. จระเข้", "๔. ไม่มี"], answer: 2, explanation: "จระเข้ไม่รู้จักขอบคุณและยังทำร้ายผู้ช่วย" },
+            { id: 84, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๘๔. นิทานเรื่อง \"ลูกแกะกับหมาป่า\" มักสอนให้เด็กๆ ระวังเรื่องใด", options: ["๑. ให้เดินทางคนเดียวเสมอ", "๒. ให้แบ่งอาหารให้หมาป่า", "๓. ให้ออกไปเล่นตอนกลางคืน", "๔. อย่าหลงเชื่อคำหลอกลวงของคนแปลกหน้า"], answer: 3, explanation: "สอนให้ระวังไม่เชื่อใจคนแปลกหน้า" },
+            { id: 85, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", contextText: "เด็กเลี้ยงแกะชอบตะโกนหลอกชาวบ้านว่า \"หมาป่ามาแล้ว!\" จนชาวบ้านวิ่งมาช่วยหลายครั้ง เมื่อหมาป่ามาจริง ตะโกนขอความช่วยเหลือกลับไม่มีใครเชื่อ", question: "๘๕. ผลของการเป็นคนโกหกตามเรื่องนี้คืออะไร", options: ["๑. เมื่อพูดความจริงก็ไม่มีใครเชื่อถือ", "๒. ได้รับรางวัลจากชาวบ้าน", "๓. ได้เป็นเพื่อนกับหมาป่า", "๔. ทำให้คนรักมากขึ้น"], answer: 0, explanation: "คนที่ชอบโกหก เมื่อพูดความจริงจะไม่มีใครเชื่อ" },
+            { id: 86, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๘๖. สุภาษิต \"กระต่ายตื่นตระหนก\" หมายถึงคนประเภทใด", options: ["๑. เป็นคนวิ่งรวดเร็วปานลมกรด", "๒. ตกใจง่ายโดยยังไม่ได้พิจารณาข้อเท็จจริง", "๓. เป็นคนชอบนอนหลับตื่นสาย", "๔. เป็นคนขยันทำงาน"], answer: 1, explanation: "ตกใจง่ายตื่นตระหนกโดยไร้เหตุผล" },
+            { id: 87, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๘๗. ตัวละครใดในวรรณคดีไทยที่เป็นแบบอย่างของความกตัญญูต่อพ่อแม่", options: ["๑. ชะนี", "๒. ยักษ์ไมยราพ", "๓. สุดสาคร", "๔. ผีเสื้อสมุทร"], answer: 2, explanation: "สุดสาครออกตามหาและช่วยพ่อ (พระอภัยมณี)" },
+            { id: 88, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๘๘. นิทานเรื่อง \"สุนัขกับเงา\" ให้ข้อคิดเตือนใจเรื่องใด", options: ["๑. การแบ่งปันเนื้อให้เพื่อน", "๒. การว่ายน้ำข้ามฝั่ง", "๓. การมองเงาในน้ำเพื่อความสวยงาม", "๔. ความโลภมากอาจทำให้สูญเสียทุกอย่าง"], answer: 3, explanation: "สุนัขโลภอยากได้เนื้อในเงาจนทำชิ้นเนื้อในปากหลุดตกน้ำ" },
+            { id: 89, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๘๙. วรรณกรรมพื้นบ้านเรื่อง \"กบเลือกนาย\" สอนข้อคิดตรงกับข้อใด", options: ["๑. จงพอใจในสิ่งที่ตนมี ไม่ควรเรียกร้องเกินไป", "๒. กบเป็นสัตว์ที่ฉลาดที่สุด", "๓. นกกระสาเป็นนายที่ดี", "๔. ควรเปลี่ยนนายไปเรื่อยๆ"], answer: 0, explanation: "สอนให้รู้จักพอใจ ไม่เช่นนั้นอาจเจอผลร้าย" },
+            { id: 90, indicator: "ตัวชี้วัด ท ๕.๑ ป.๓/๑", question: "๙๐. การอ่านนิทานนอกจากได้รับความสนุกสนานแล้ว ยังได้รับประโยชน์อะไรมากที่สุด", options: ["๑. ทำให้ไม่อยากไปโรงเรียน", "๒. คติธรรมและข้อคิดในการดำเนินชีวิต", "๓. ช่วยให้ไม่ต้องทำ homework", "๔. ทำให้ทานอาหารได้มากขึ้น"], answer: 1, explanation: "นิทานให้ข้อคิดและคติธรรมในการดำเนินชีวิต" },
+
+            // --- SET 10: ทบทวนความรู้รวม (91-100) ---
+            { id: 91, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๘", question: "๙๑. ข้อใดเป็นมารยาทในการอ่านหนังสือในห้องสมุด", options: ["๑. รับประทานขนมและน้ำหวานขณะอ่าน", "๒. พับหน้าหนังสือเมื่ออ่านไม่จบ", "๓. ไม่ส่งเสียงดังคุยกัน และไม่ขีดเขียนหนังสือ", "๔. วิ่งเล่นซ่อนหากับเพื่อน"], answer: 2, explanation: "ไม่ส่งเสียงดังและรักษาหนังสือเป็นมารยาทที่ดี" },
+            { id: 92, indicator: "ตัวชี้วัด ท ๒.๑ ป.๓/๒", question: "๙๒. การเขียนบันทึกประจำวันมีประโยชน์อย่างไร", options: ["๑. ช่วยให้เขียนหนังสือได้เร็วที่สุดในโลก", "๒. ทำให้ไม่ต้องอ่านหนังสือสอบ", "๓. เป็นการลงโทษตนเอง", "๔. ช่วยเตือนความจำและทบทวนเรื่องราวที่เกิดขึ้น"], answer: 3, explanation: "การบันทึกช่วยเตือนความจำและทบทวนประสบการณ์" },
+            { id: 93, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๔", question: "๙๓. ข้อใดแต่งประโยคได้ถูกต้องสมบูรณ์ตามโครงสร้าง (ประธาน + กริยา + กรรม)", options: ["๑. แมวกินปลาทู", "๒. วิ่งเร็วมาก", "๓. บนต้นไม้สูง", "๔. กระเป๋าสีแดง"], answer: 0, explanation: "แมว (ประธาน) + กิน (กริยา) + ปลาทู (กรรม)" },
+            { id: 94, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", question: "๙๔. คำว่า \"พฤกษา\" หมายถึงอะไร", options: ["๑. ดอกไม้", "๒. ต้นไม้", "๓. ภูเขา", "๔. ก้อนเมฆ"], answer: 1, explanation: "พฤกษา แปลว่า ต้นไม้" },
+            { id: 95, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๑", question: "๙๕. คำว่า \"วาจา\" หมายถึงอะไร", options: ["๑. ร่างกาย", "๒. ดวงตา", "๓. คำพูด", "๔. ความคิด"], answer: 2, explanation: "วาจา แปลว่า คำพูด" },
+            { id: 96, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๑", question: "๙๖. คำในข้อใดเป็นคำคำเดียวกันแต่เขียนต่างกัน (คำพ้องเสียง)", options: ["๑. มา - ไป", "๒. สูง - ต่ำ", "๓. เดิน - วิ่ง", "๔. สุข - สุก"], answer: 3, explanation: "สุข และ สุก ออกเสียง [สุก] เหมือนกัน" },
+            { id: 97, indicator: "ตัวชี้วัด ท ๓.๑ ป.๓/๒", question: "๙๗. การฟังคำสั่งหรือคำแนะนำของครูแล้วนำไปปฏิบัติ ต้องใช้อะไรเป็นสำคัญ", options: ["๑. ความตั้งใจฟังและจับใจความสำคัญ", "๒. การจดบันทึกให้เร็วที่สุดโดยไม่ฟัง", "๓. การจำเฉพาะคำแรก", "๔. การถามเพื่อนข้างๆ"], answer: 0, explanation: "ต้องตั้งใจฟังและจับใจความสำคัญ" },
+            { id: 98, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๓", question: "๙๘. เครื่องหมายอัศเจรีย์ (!) มักใช้หลังคำประเภทใด", options: ["๑. คำนามบอกชื่อ", "๒. คำอุทานแสดงอารมณ์", "๓. คำกริยา", "๔. คำสรรพนาม"], answer: 1, explanation: "ใช้หลังคำอุทาน เช่น อุ๊ย! ว้าย!" },
+            { id: 99, indicator: "ตัวชี้วัด ท ๔.๑ ป.๓/๖", question: "๙๙. ภาษาไทยมาตรฐานใช้ในการติดต่อสื่อสารอย่างเป็นทางการตรงกับข้อใด", options: ["๑. ภาษาถิ่นใต้เท่านั้น", "๒. ภาษาถิ่นอีสานเท่านั้น", "๓. ภาษาไทยกลางที่ใช้ในโรงเรียนและราชการ", "๔. ภาษาต่างประเทศ"], answer: 2, explanation: "ภาษาไทยมาตรฐานใช้ในภาษาราชการและการเรียนการสอน" },
+            { id: 100, indicator: "ตัวชี้วัด ท ๑.๑ ป.๓/๘", question: "๑๐๐. ข้อใดแสดงถึงความภาคภูมิใจในภาษาไทย", options: ["๑. พูดภาษาไทยคำภาษาต่างประเทศคำเสมอ", "๒. ไม่ยอมอ่านหนังสือภาษาไทย", "๓. ใช้คำหยาบคายในการสื่อสาร", "๔. พูดและเขียนภาษาไทยให้ถูกต้องตามหลักภาษา"], answer: 3, explanation: "การใช้และเขียนภาษาไทยถูกต้องแสดงถึงความภาคภูมิใจ" }
+        ];
+
+        // GAME VOCABULARY DATA
+        const gameWordsData = [
+            { word: "โฆษณา", correct: "[โคด-สะ-นา]", choices: ["[โคด-สะ-นา]", "[โค-สะ-นา]", "[โคด-สะ-หนา]"] },
+            { word: "พิจารณา", correct: "[พิ-จา-ระ-นา]", choices: ["[พิ-จา-นา]", "[พิ-จา-ระ-นา]", "[ผิด-จา-นา]"] },
+            { word: "อุณหภูมิ", correct: "[อุน-หะ-พูม]", choices: ["[อุน-หะ-พูม]", "[อุน-นะ-หะ-พู-มิ]", "[อุน-หะ-พู-มิ]"] },
+            { word: "สามารถ", correct: "[สา-มาด]", choices: ["[สา-มาด]", "[สา-มะ-รด]", "[สาม-มาด]"] },
+            { word: "ธรรมชาติ", correct: "[ทำ-มะ-ชาด]", choices: ["[ทำ-มะ-ชาด]", "[ทำ-ชาด]", "[ทำ-มะ-ชา-ติ]"] },
+            { word: "จักรพรรดิ", correct: "[จัก-กระ-พัด]", choices: ["[จัก-กระ-พัด]", "[จัก-พัด]", "[จัก-พัด-ดิ]"] },
+            { word: "ปาฏิหาริย์", correct: "[ปา-ติ-หาน]", choices: ["[ปา-ติ-หาน]", "[ปา-ติ-หา-ริ-ยะ]", "[ปา-ติ-หา]"] },
+            { word: "กษัตริย์", correct: "[กะ-สัด]", choices: ["[กะ-สัด]", "[กะ-สัด-ตริ]", "[กะ-สาด]"] }
+        ];
+
+        // STATE VARIABLES
+        let activeQuestions = [...fullBankData.slice(0, 10)];
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(10).fill(null);
+        let score = 0;
+
+        let currentGameIndex = 0;
+        let gameScore = 0;
+
+        // INITIALIZATION
+        window.onload = function() {
+            renderQuestion();
+            renderQuestionBank();
+            renderPrintableQuestions();
+            initGame();
+        };
+
+        // TAB SWITCHING
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            
+            const buttons = ['exam', 'bank', 'lessons', 'game', 'print'];
+            buttons.forEach(b => {
+                const btn = document.getElementById(`tab-${b}`);
+                if (btn) {
+                    btn.className = "flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 text-slate-600 hover:bg-indigo-50 btn-bounce";
+                }
+            });
+
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+            
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "flex-1 min-w-[95px] py-2.5 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-200 bg-indigo-500 text-white shadow-md btn-bounce";
+            }
+        }
+
+        // EXAM SET SELECTOR
+        function changeExamSet(setVal) {
+            if (setVal === 'all') {
+                activeQuestions = [...fullBankData].sort(() => Math.random() - 0.5).slice(0, 10);
+            } else {
+                const setNum = parseInt(setVal.replace('set', ''));
+                const startIdx = (setNum - 1) * 10;
+                activeQuestions = fullBankData.slice(startIdx, startIdx + 10);
+            }
+            restartQuiz();
+        }
+
+        // RENDER EXAM QUESTION
+        function renderQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            const container = document.getElementById('quiz-container');
+
+            document.getElementById('quiz-progress-text').innerText = `ข้อที่ ${currentQuestionIndex + 1} / ${activeQuestions.length}`;
+            document.getElementById('quiz-score-text').innerText = `คะแนน: ${score} ⭐️`;
+            const progressPercent = ((currentQuestionIndex + 1) / activeQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            document.getElementById('btn-prev').disabled = (currentQuestionIndex === 0);
+            
+            let graphicHTML = '';
+            if (q.svgType === 'poster_giraffe') {
+                graphicHTML = `
+                    <div class="my-3 p-3.5 bg-gradient-to-r from-amber-100 via-orange-100 to-yellow-100 rounded-3xl border-2 border-amber-300 text-center max-w-sm mx-auto shadow-inner">
+                        <div class="font-black text-amber-900 text-base mb-1 font-kids flex items-center justify-center gap-1">
+                            <span>🦒</span> ชวนดู น้องยีราฟน้อย <span>🦒</span>
+                        </div>
+                        <div class="text-xs bg-white/90 p-2.5 rounded-2xl text-amber-900 font-medium space-y-1 shadow-sm">
+                            <p>• ชื่อเล่น: <b>"ใบหม่อน"</b> | อายุ: <b>๕ เดือน</b></p>
+                            <p>• รอบแสดงโชว์: <b>เช้า ๐๙.๐๐ น. / บ่าย ๑๔.๐๐ น.</b></p>
+                            <p>• ราคาบัตร: <b>ผู้ใหญ่ ๑๐๐ บาท / เด็ก ๕๐ บาท</b></p>
+                        </div>
+                    </div>
+                `;
+            } else if (q.svgType === 'dialog_apology') {
+                graphicHTML = `
+                    <div class="my-3 p-3.5 bg-sky-50 rounded-3xl border-2 border-sky-200 text-center max-w-md mx-auto">
+                        <div class="flex items-center justify-center space-x-2 text-xs">
+                            <div class="bg-white p-2.5 rounded-2xl border-2 border-sky-200 font-bold shadow-sm">👦 "เราขอโทษนะ"</div>
+                            <i class="fa-solid fa-arrow-right text-sky-400 text-sm"></i>
+                            <div class="bg-indigo-100 p-2.5 rounded-2xl border-2 border-indigo-200 font-bold text-indigo-900 shadow-sm">👧 ( ....................... )</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let contextHTML = '';
+            if (q.contextHeader) {
+                contextHTML = `<div class="bg-indigo-50 border-l-4 border-indigo-500 p-3.5 rounded-r-2xl font-bold text-indigo-900 text-xs sm:text-sm mb-3">${q.contextHeader}</div>`;
+            } else if (q.contextText) {
+                contextHTML = `<div class="bg-purple-50/60 border-2 border-purple-100 p-3.5 rounded-2xl text-slate-700 text-xs sm:text-sm leading-relaxed mb-3">${q.contextText}</div>`;
+            }
+
+            const selectedIdx = userAnswers[currentQuestionIndex];
+
+            container.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <span class="text-xs font-bold px-3 py-1 bg-pink-100 text-pink-800 rounded-full border border-pink-200">${q.indicator}</span>
+                    <span class="text-xs text-slate-400 font-bold">ข้อที่ #${q.id}</span>
+                </div>
+
+                ${contextHTML}
+                ${graphicHTML}
+
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4 leading-snug">${q.question}</h3>
+
+                <div class="space-y-2.5">
+                    ${q.options.map((opt, idx) => {
+                        let btnStyle = "bg-white border-2 border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300";
+                        
+                        if (selectedIdx !== null) {
+                            if (idx === q.answer) {
+                                btnStyle = "bg-emerald-50 border-2 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-300 shadow-sm";
+                            } else if (idx === selectedIdx) {
+                                btnStyle = "bg-rose-50 border-2 border-rose-400 text-rose-900 font-bold";
+                            } else {
+                                btnStyle = "bg-slate-50 border border-slate-200 opacity-50 text-slate-500";
+                            }
+                        }
+
+                        return `
+                            <button onclick="selectOption(${idx})" ${selectedIdx !== null ? 'disabled' : ''} 
+                                class="w-full text-left p-3.5 rounded-2xl transition-all text-xs sm:text-sm flex items-center justify-between font-medium btn-bounce ${btnStyle}">
+                                <span>${opt}</span>
+                                ${selectedIdx !== null && idx === q.answer ? '<span class="text-emerald-600 text-base font-bold">✓ ถูกต้อง</span>' : ''}
+                                ${selectedIdx !== null && idx === selectedIdx && idx !== q.answer ? '<span class="text-rose-500 text-base font-bold">✕ ไม่ถูกต้อง</span>' : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+
+                ${selectedIdx !== null ? `
+                    <div class="mt-4 p-3.5 bg-amber-50 border-2 border-amber-200 rounded-2xl text-xs text-amber-900 animate-fadeIn">
+                        <strong>💡 เฉลย & คำอธิบาย:</strong> ${q.explanation}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function selectOption(idx) {
+            if (userAnswers[currentQuestionIndex] !== null) return;
+            userAnswers[currentQuestionIndex] = idx;
+            if (idx === activeQuestions[currentQuestionIndex].answer) {
+                score += 10;
+            }
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < activeQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showFinalSummary();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function showFinalSummary() {
+            const container = document.getElementById('quiz-container');
+            const total = activeQuestions.length * 10;
+            const percentage = Math.round((score / total) * 100);
+
+            container.innerHTML = `
+                <div class="text-center py-6">
+                    <div class="w-20 h-20 bg-gradient-to-tr from-yellow-300 to-amber-400 text-white rounded-full flex items-center justify-center text-4xl mx-auto mb-3 shadow-lg transform rotate-6">
+                        👑
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-800 font-kids">สรุปผลการทำแบบทดสอบ</h2>
+                    <p class="text-xs text-slate-500 mt-1">เก่งมากครับน้องๆ ทำแบบทดสอบชุดนี้เสร็จเรียบร้อยแล้ว!</p>
+
+                    <div class="my-5 bg-indigo-50/70 border-2 border-indigo-200 p-5 rounded-3xl max-w-xs mx-auto shadow-sm">
+                        <div class="text-xs text-indigo-700 font-bold">คะแนนรวมที่ได้</div>
+                        <div class="text-4xl font-black text-indigo-600 my-1 font-kids">${score} <span class="text-base text-slate-400 font-normal">/ ${total}</span></div>
+                        <div class="text-xs font-bold ${percentage >= 70 ? 'text-emerald-600' : 'text-amber-600'}">
+                            ${percentage >= 70 ? '🎉 สุดยอด! ผ่านเกณฑ์ระดับดีเยี่ยม' : '💪 ทบทวนบทเรียนอีกนิด แล้วลองทำใหม่นะ'}
+                        </div>
+                    </div>
+
+                    <button onclick="restartQuiz()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-8 rounded-2xl text-xs sm:text-sm shadow-md transition btn-bounce">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i> ทำแบบทดสอบอีกครั้ง
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('btn-prev').style.display = 'none';
+            document.getElementById('btn-next').style.display = 'none';
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            score = 0;
+            document.getElementById('btn-prev').style.display = 'inline-flex';
+            document.getElementById('btn-next').style.display = 'inline-flex';
+            renderQuestion();
+        }
+
+        // RENDER 100 QUESTION BANK (HIDDEN SOLUTIONS BY DEFAULT)
+        function renderQuestionBank(filterIndicator = 'all') {
+            const container = document.getElementById('bank-questions-container');
+            let filtered = fullBankData;
+
+            if (filterIndicator !== 'all') {
+                filtered = fullBankData.filter(q => q.indicator.includes(filterIndicator));
+            }
+
+            container.innerHTML = filtered.map(q => `
+                <div class="p-4.5 bg-slate-50/80 rounded-3xl border-2 border-slate-200 text-xs space-y-3 cute-card">
+                    <div class="flex justify-between items-center text-slate-500 font-medium">
+                        <span class="bg-purple-100 text-purple-900 font-bold px-3 py-1 rounded-full border border-purple-200">${q.indicator}</span>
+                        <span class="font-bold text-slate-400">ข้อที่ #${q.id}</span>
+                    </div>
+                    ${q.contextHeader ? `<div class="font-bold text-indigo-900 bg-indigo-50 p-3 rounded-2xl border border-indigo-100">${q.contextHeader}</div>` : ''}
+                    ${q.contextText ? `<div class="text-slate-700 bg-white p-3 rounded-2xl border border-slate-200 leading-relaxed">${q.contextText}</div>` : ''}
+                    <div class="font-bold text-slate-800 text-sm leading-snug">${q.question}</div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                        ${q.options.map(opt => `
+                            <div class="p-2.5 rounded-2xl border bg-white border-slate-200 text-slate-700 font-medium">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- TOGGLE SOLUTION BUTTON & HIDDEN BOX -->
+                    <div class="pt-2 border-t border-slate-200/60 flex flex-col items-start">
+                        <button onclick="toggleSolution(${q.id})" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3.5 py-2 rounded-2xl transition flex items-center gap-1.5 btn-bounce border border-amber-300">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                            <span id="sol-btn-text-${q.id}">กดดูเฉลย & คำอธิบาย</span>
+                        </button>
+                        
+                        <div id="sol-box-${q.id}" class="hidden w-full mt-3 p-3 bg-emerald-50 border-2 border-emerald-200 rounded-2xl text-emerald-900 font-medium text-xs space-y-1 animate-fadeIn">
+                            <div class="font-bold text-emerald-800 flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> 
+                                คำตอบที่ถูกต้อง: ${q.options[q.answer]}
+                            </div>
+                            <div class="text-slate-700 font-normal">
+                                <b>คำอธิบาย:</b> ${q.explanation}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSolution(id) {
+            const box = document.getElementById(`sol-box-${id}`);
+            const btnText = document.getElementById(`sol-btn-text-${id}`);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btnText.innerText = 'ซ่อนเฉลย';
+            } else {
+                box.classList.add('hidden');
+                btnText.innerText = 'กดดูเฉลย & คำอธิบาย';
+            }
+        }
+
+        function filterBank(val) {
+            renderQuestionBank(val);
+        }
+
+        // PRINTABLE WORKSHEETS LOGIC
+        function changePrintSet(setVal) {
+            let printData = [];
+            const titleEl = document.getElementById('print-sheet-title');
+
+            if (setVal === 'all') {
+                printData = fullBankData;
+                titleEl.innerText = "คลังข้อสอบเตรียมความสามารถด้านภาษาไทย (NT) รวมทั้งหมด 100 ข้อ ชั้น ป.3";
+            } else {
+                const setNum = parseInt(setVal.replace('set', ''));
+                const startIdx = (setNum - 1) * 10;
+                printData = fullBankData.slice(startIdx, startIdx + 10);
+                titleEl.innerText = `แบบทดสอบเตรียมสอบ NT ภาษาไทย ชุดที่ ${setNum} (ข้อ ${startIdx + 1} - ${startIdx + 10})`;
+            }
+
+            renderPrintableQuestions(printData);
+        }
+
+        function renderPrintableQuestions(dataList = fullBankData.slice(0, 10)) {
+            const printList = document.getElementById('printable-questions-list');
+            printList.innerHTML = dataList.map((q) => {
+                let contextStr = '';
+                if (q.contextHeader) {
+                    contextStr = `<div class="font-bold border-l-2 border-slate-800 pl-2 mb-2 text-xs">${q.contextHeader}</div>`;
+                } else if (q.contextText) {
+                    contextStr = `<div class="border border-slate-300 p-2 rounded mb-2 text-xs bg-slate-50">${q.contextText}</div>`;
+                }
+
+                return `
+                    <div class="worksheet-card text-xs space-y-1.5">
+                        <div class="text-[10px] text-slate-500 italic mb-1">${q.indicator} (ข้อที่ #${q.id})</div>
+                        ${contextStr}
+                        <div class="font-semibold text-slate-900 text-sm">${q.question}</div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            ${q.options.map(o => `<div class="p-1.5 border border-slate-300 rounded">▢ ${o}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // GAME LOGIC
+        function initGame() {
+            const current = gameWordsData[currentGameIndex];
+            document.getElementById('game-word').innerText = current.word;
+            document.getElementById('game-feedback').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('game-options');
+            const shuffledChoices = [...current.choices].sort(() => Math.random() - 0.5);
+
+            optionsContainer.innerHTML = shuffledChoices.map(choice => `
+                <button onclick="checkGameAnswer('${choice}')" class="w-full py-3 px-4 bg-white hover:bg-indigo-50 border-2 border-indigo-200 rounded-2xl font-bold text-slate-700 transition shadow-sm text-sm btn-bounce">
+                    ${choice}
+                </button>
+            `).join('');
+        }
+
+        function checkGameAnswer(selectedChoice) {
+            const current = gameWordsData[currentGameIndex];
+            const feedback = document.getElementById('game-feedback');
+            feedback.classList.remove('hidden');
+
+            if (selectedChoice === current.correct) {
+                gameScore += 10;
+                document.getElementById('game-score').innerText = `${gameScore} ⭐️`;
+                feedback.className = "mt-4 font-bold text-emerald-700 text-sm bg-emerald-100 p-2.5 rounded-2xl border-2 border-emerald-300 animate-bounce";
+                feedback.innerHTML = "✨ ถูกต้องครับ! เก่งมากๆ เลย 🎉";
+                setTimeout(() => {
+                    nextGameRound();
+                }, 1200);
+            } else {
+                feedback.className = "mt-4 font-bold text-rose-700 text-sm bg-rose-100 p-2.5 rounded-2xl border-2 border-rose-300";
+                feedback.innerHTML = `❌ ยังไม่ถูกต้องนะ คำตอบที่ถูกคือ: ${current.correct}`;
+            }
+        }
+
+        function nextGameRound() {
+            currentGameIndex = (currentGameIndex + 1) % gameWordsData.length;
+            initGame();
+        }
+    </script>
+</body>
+</html>
